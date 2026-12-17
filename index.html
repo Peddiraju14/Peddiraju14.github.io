@@ -6,6 +6,14 @@
   <title>Peddiraju Bandaru | Plant Ecophysiology</title>
   <meta name="description" content="Research profile of Peddiraju Bandaru, PhD student in Biology at IISER Pune.">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+    })();
+  </script>
 </head>
 <body>
 
@@ -16,27 +24,21 @@
     <a href="#publications">Publications</a>
     <a href="#photos">Photos</a>
     <a href="#contact">Contact</a>
+    <button id="theme-toggle" type="button" aria-label="Switch light or dark mode">Dark mode</button>
   </nav>
 </header>
 
 <main>
-I am a second-year PhD student in Biology at the Indian Institute of Science Education and Research (IISER), Pune. My current work broadly focuses on understanding heat tolerance in land plants and how it varies across species, through time, and across environments in the Indian subcontinent.
 
-My interest in ecology stems from a simple curiosity: why do plants grow where they do, and what explains the variation in vegetation patterns across landscapes? I explore these questions through plant physiology, examining how environmental conditions shape plant performance, distribution, and responses to global environmental change.
-
-Outside of research, I enjoy playing basketball and badminton, hiking, and occasionally writing fictional stories.
   <!-- ABOUT -->
   <section id="about" class="hero">
-    <img src="images/profile.jpg" alt="Photo of Peddiraju Bandaru" class="profile">
+    <img src="images/profile.jpg" alt="Photo of Peddiraju Bandaru" class="profile" onerror="this.style.display='none'">
     <div>
       <h1>Peddiraju Bandaru</h1>
       <p class="subtitle">PhD student, Biology &middot; IISER Pune</p>
-      <p>
-        I am a PhD student at IISER Pune, working with Dr. Deepak Barua on the heat tolerance of land plants in India.
-        I am interested in how environmental conditions shape where plants grow and how they respond to rising temperatures.
-        My earlier work covered plant functional traits, drought responses and tree distributions in tropical dry forests and savannas.
-        I grew up in a shepherd family in Anantapur, Andhra Pradesh, where my curiosity about plants and their distribution began.
-      </p>
+      <p>I am a second-year PhD student in Biology at the Indian Institute of Science Education and Research (IISER), Pune. My current work broadly focuses on understanding heat tolerance in land plants and how it varies across species, through time, and across environments in the Indian subcontinent.</p>
+      <p>My interest in ecology stems from a simple curiosity: why do plants grow where they do, and what explains the variation in vegetation patterns across landscapes? I explore these questions through plant physiology, examining how environmental conditions shape plant performance, distribution, and responses to global environmental change.</p>
+      <p>Outside of research, I enjoy playing basketball and badminton, hiking, and occasionally writing fictional stories.</p>
       <p class="links">
         <a class="btn" href="files/Peddiraju_Bandaru_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a class="btn" href="https://scholar.google.com/citations?user=mHTF1ocAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Google Scholar</a>
@@ -44,6 +46,7 @@ Outside of research, I enjoy playing basketball and badminton, hiking, and occas
       </p>
     </div>
   </section>
+
 
   <!-- EDUCATION & EXPERIENCE -->
   <section id="education">
@@ -146,18 +149,38 @@ Outside of research, I enjoy playing basketball and badminton, hiking, and occas
       <!-- To add a photo: copy one <figure>...</figure> block, change the file name and the caption. -->
 
       <figure>
-        <img src="images/photo1.jpg" alt="Field site" loading="lazy">
-        <figcaption>Write a short description here (place, what you were doing).</figcaption>
+        <img src="images/photo1.jpg" alt="Savanna in Amrabad Tiger Reserve, Telangana" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption>Savanna in Amrabad Tiger Reserve, Telangana</figcaption>
       </figure>
 
       <figure>
-        <img src="images/photo2.jpg" alt="Fieldwork" loading="lazy">
-        <figcaption>Write a short description here.</figcaption>
+        <img src="images/photo2.jpg" alt="View from the top of the mountains in Kerala" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption>View from the top of the mountains in Kerala</figcaption>
       </figure>
 
       <figure>
-        <img src="images/photo3.jpg" alt="Lab work" loading="lazy">
-        <figcaption>Write a short description here.</figcaption>
+        <img src="images/photo3.jpg" alt="Terminalia arjuna trees in the valley, Nagarjunasagar-Srisailam Tiger Reserve, Andhra Pradesh" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption><em>Terminalia arjuna</em> trees in the valley, Nagarjunasagar-Srisailam Tiger Reserve, Andhra Pradesh</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo4.jpg" alt="View from the mountains at Kadumane, Karnataka" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption>View from the mountains at Kadumane, Karnataka</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo5.jpg" alt="Tropical wet forest in Anamalai Tiger Reserve, Tamil Nadu" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption>Tropical wet forest in Anamalai Tiger Reserve, Tamil Nadu</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo6.jpg" alt="View from Sholayar Reserve Forest, Kerala" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption>View from Sholayar Reserve Forest, Kerala</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo7.jpg" alt="A huge liana in the dry forest at Mulshi, Maharashtra" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <figcaption>A huge liana in the dry forest at Mulshi, Maharashtra</figcaption>
       </figure>
 
     </div>
@@ -178,6 +201,21 @@ Outside of research, I enjoy playing basketball and badminton, hiking, and occas
   <p>&copy; <span id="year"></span> Peddiraju Bandaru</p>
 </footer>
 
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var btn = document.getElementById("theme-toggle");
+  function updateLabel() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    btn.textContent = dark ? "Light mode" : "Dark mode";
+  }
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    updateLabel();
+  });
+  updateLabel();
+</script>
 </body>
 </html>
