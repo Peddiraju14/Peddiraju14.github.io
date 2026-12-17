@@ -6,9 +6,15 @@
   --line: #e3e3e3;
   --card: #f6f8f6;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#161a16; --text:#e8ece8; --muted:#a0a8a0; --accent:#7fc58a; --line:#2c332c; --card:#1e241e; }
+:root[data-theme="dark"] {
+  --bg:#161a16; --text:#e8ece8; --muted:#a0a8a0; --accent:#7fc58a; --line:#2c332c; --card:#1e241e;
 }
+#theme-toggle {
+  margin-left: auto; cursor: pointer; font: inherit; font-size: 0.9rem;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem 0.8rem;
+}
+#theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
